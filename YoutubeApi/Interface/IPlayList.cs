@@ -18,5 +18,8 @@ namespace YoutubeApi.Interface
 
         //15. ModdifyPlayList
         Task<ResponseResult<ModifyPlayList>> ModifyPlayListAsync(string id, string title);
+
+        //21. GetPlayList
+        Task<ResponseResult<GetPlayList>> GetPlayListAsync();
     }
 }

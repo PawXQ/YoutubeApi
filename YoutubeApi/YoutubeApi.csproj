@@ -75,6 +75,8 @@
     <Compile Include="Model\GetChannelsInfo.cs" />
     <Compile Include="Model\GetCommentListResponse.cs" />
     <Compile Include="Model\GetLikeVideo.cs" />
+    <Compile Include="Model\GetPlayList.cs" />
+    <Compile Include="Model\GetPlayListVideoItemsInfo.cs" />
     <Compile Include="Model\GetPublishVideo.cs" />
     <Compile Include="Model\GetUnLikeVideo.cs" />
     <Compile Include="Model\GetVideoCommentThread.cs" />

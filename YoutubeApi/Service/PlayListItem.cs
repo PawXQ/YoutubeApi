@@ -43,5 +43,27 @@ namespace YoutubeApi.Service
 
             return HttpRequest.PostAsync<AddVideoItem>(URL, input, urlParam);
         }
+
+        public Task<ResponseResult<GetPlayListVideoItemsInfo>> GetPlayListVideoItemInfoAsync(string playlistId)
+        {
+            Dictionary<string, string> urlParam = new Dictionary<string, string>
+            {
+                { "part", "snippet" },
+                { "playlistId", playlistId },
+                { "maxResults", "50"},
+            };
+
+            return HttpRequest.GetAsync<GetPlayListVideoItemsInfo>(URL, urlParam);
+        }
+
+        public Task<ResponseResult> DeleteVideoItemAsync(string id)
+        {
+            Dictionary<string, string> urlParam = new Dictionary<string, string>
+            {
+                { "id", id },
+            };
+
+            return HttpRequest.DeleteAsync(URL, urlParam);
+        }
     }
 }

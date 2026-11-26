@@ -33,14 +33,23 @@ namespace YoutubeApi.Service
             return HttpRequest.GetAsync<GetPublishVideo>(URL, urlParam);
         }
 
-        public Task<ResponseResult<SearchVideo>> SearchVideoAsync(string query)
+        public Task<ResponseResult<SearchVideo>> SearchVideoAsync(string query, string publishedAfter, string videoDuration = "any", string searchType = "video", string VideoDefinition = "any", string VideoType = "any")
         {
             Dictionary<string, string> urlParam = new Dictionary<string, string>
             {
                 { "part", "snippet" },
                 { "q", query },
-                { "type", "video" },
+                { "maxResults", "50"},
+                { "videoDuration", videoDuration},
+                { "type", searchType},
+                { "videoDefinition", VideoDefinition},
+                { "videoType", VideoType},
             };
+
+            if (!string.IsNullOrEmpty(publishedAfter))
+            {
+                urlParam.Add("publishedAfter", publishedAfter);
+            }
 
             return HttpRequest.GetAsync<SearchVideo>(URL, urlParam);
         }

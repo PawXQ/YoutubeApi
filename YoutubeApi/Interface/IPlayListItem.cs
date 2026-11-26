@@ -12,5 +12,11 @@ namespace YoutubeApi.Interface
     {
         //4. AddVideoItem
         Task<ResponseResult<AddVideoItem>> AddVideoItemAsync(string playlistId, string videoId);
+
+        //23. GetVideoItem
+        Task<ResponseResult<GetPlayListVideoItemsInfo>> GetPlayListVideoItemInfoAsync(string playlistId);
+
+        //24. DeleteVideoItem
+        Task<ResponseResult> DeleteVideoItemAsync(string videoId);
     }
 }

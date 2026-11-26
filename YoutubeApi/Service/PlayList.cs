@@ -76,5 +76,17 @@ namespace YoutubeApi.Service
 
             return HttpRequest.PutAsync<ModifyPlayList>(URL, input, urlParam);
         }
+
+        public Task<ResponseResult<GetPlayList>> GetPlayListAsync()
+        {
+            Dictionary<string, string> urlParam = new Dictionary<string, string>
+            {
+                { "part", "snippet" },
+                { "mine", "true"},
+                { "maxResults", "50"}
+            };
+
+            return HttpRequest.GetAsync<GetPlayList>(URL, urlParam);
+        }
     }
 }

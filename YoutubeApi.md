@@ -22,6 +22,16 @@
 - **API**: `POST` `https://www.googleapis.com/youtube/v3/playlistItems`
 - **Docs**: [PlaylistItems: Insert](https://developers.google.com/youtube/v3/docs/playlistItems/insert)
 
+### 23. 取得影片清單中影片資訊
+
+- **API**: `GET` `https://www.googleapis.com/youtube/v3/playlistItems`
+- **Docs**: [PlaylistItems: Insert](https://developers.google.com/youtube/v3/docs/playlistItems/list)
+
+### 24. 將影片從指定撥放清單移除
+
+- **API**: `DELETE` `https://www.googleapis.com/youtube/v3/playlistItems`
+- **Docs**: [PlaylistItems: Insert](https://developers.google.com/youtube/v3/docs/playlistItems/delete)
+
 ### 5.1 上傳影片 斷點續傳
 
 - **API**: `POST` `https://www.googleapis.com/upload/youtube/v3/videos`
@@ -93,6 +103,11 @@
 
 - **API**: `PUT` `https://www.googleapis.com/youtube/v3/playlists`
 - **Docs**: [Playlists Update](https://developers.google.com/youtube/v3/docs/playlists/update)
+
+### 22. 取得撥放清單
+
+- **API**: `GET` `https://www.googleapis.com/youtube/v3/playlists`
+- **Docs**: [Playlists List](https://developers.google.com/youtube/v3/docs/playlists/list)
 
 ## 評論
 
