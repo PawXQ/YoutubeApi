@@ -37,7 +37,7 @@ namespace YoutubeApi.Service
             this.SaveToken();
             await this.RenewToken();
             this.LoadToken();
-            this.accessToken = this.credentialPasswdsDict.ContainsKey("AccessToken") ? this.credentialPasswdsDict["AccessToken"] : null;
+            this.accessToken = this.credentialPasswdsDict.ContainsKey("AT") ? this.credentialPasswdsDict["AT"] : null;
 
             return this.accessToken;
         }
@@ -52,10 +52,10 @@ namespace YoutubeApi.Service
 
         private void SaveToken()
         {
-            this.accessToken = credentialPasswdsDict.ContainsKey("AccessToken") ? credentialPasswdsDict["AccessToken"] : null;
-            this.accessTokenExpireTime = credentialPasswdsDict.ContainsKey("AccessTokenExpireTime") ? credentialPasswdsDict["AccessTokenExpireTime"] : null;
-            this.refreshToken = credentialPasswdsDict.ContainsKey("RefreshToken") ? credentialPasswdsDict["RefreshToken"] : null;
-            this.refreshTokenExpireTime = credentialPasswdsDict.ContainsKey("RefreshTokenExpireTime") ? credentialPasswdsDict["RefreshTokenExpireTime"] : null;
+            this.accessToken = credentialPasswdsDict.ContainsKey("AT") ? credentialPasswdsDict["AT"] : null;
+            this.accessTokenExpireTime = credentialPasswdsDict.ContainsKey("ATET") ? credentialPasswdsDict["ATET"] : null;
+            this.refreshToken = credentialPasswdsDict.ContainsKey("RT") ? credentialPasswdsDict["RT"] : null;
+            this.refreshTokenExpireTime = credentialPasswdsDict.ContainsKey("RTET") ? credentialPasswdsDict["RTET"] : null;
         }
 
         private async Task RenewToken()
@@ -63,7 +63,7 @@ namespace YoutubeApi.Service
 
             if (this.accessTokenExpireTime == null || long.Parse(this.accessTokenExpireTime) < currentSeconds)
             {
-                Auth auth = new Auth(this.credentialPasswdsDict["ClientSecret"]);
+                Auth auth = new Auth(this.credentialPasswdsDict["CS"]);
 
                 GoogleTokenResponse googleTokenResponse = null;
 
@@ -79,11 +79,11 @@ namespace YoutubeApi.Service
                     // rotate
                 }
 
-                this.accessTokenKV = "AccessToken=" + googleTokenResponse.access_token;
-                this.accessTokenExpireTimeKV = "AccessTokenExpireTime=" + (googleTokenResponse.expires_in + currentSeconds).ToString();
-                this.refreshTokenKV = "RefreshToken=" + googleTokenResponse.refresh_token;
-                this.refreshTokenExpireTimeKV = "RefreshTokenExpireTime=" + (currentSeconds + 604800).ToString();
-                this.clientSecretKV = "ClientSecret=" + credentialPasswdsDict["ClientSecret"];
+                this.accessTokenKV = "AT=" + googleTokenResponse.access_token;
+                this.accessTokenExpireTimeKV = "ATET=" + (googleTokenResponse.expires_in + currentSeconds).ToString();
+                this.refreshTokenKV = "RT=" + googleTokenResponse.refresh_token;
+                this.refreshTokenExpireTimeKV = "RTET=" + (currentSeconds + 604800).ToString();
+                this.clientSecretKV = "CS=" + credentialPasswdsDict["CS"];
                 credentialPasswds.Add(this.accessTokenKV);
                 credentialPasswds.Add(this.accessTokenExpireTimeKV);
                 credentialPasswds.Add(this.refreshTokenKV);
