@@ -23,13 +23,13 @@ namespace YoutubeApi.Service
         }
 
 
-        public Task<ResponseResult<GetChannelsInfo>> GetChannelsInfoAsync(string channelsId)
+        public Task<ResponseResult<GetChannelsInfo>> GetChannelsInfoAsync(string channelsId = null, string mine = "true")
         {
-            Dictionary<string, string> urlParam = new Dictionary<string, string>
-            {
-                { "part", "snippet" },
-                { "id", channelsId },
-            };
+            Dictionary<string, string> urlParam = new Dictionary<string, string>();
+            if (channelsId == null) { urlParam.Add("mine", "true"); }
+            if (channelsId != null) { urlParam.Add("id", channelsId); }
+
+            urlParam.Add("part", "snippet,statistics");
 
             return HttpRequest.GetAsync<GetChannelsInfo>(URL, urlParam);
         }

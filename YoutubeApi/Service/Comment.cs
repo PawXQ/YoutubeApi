@@ -26,7 +26,7 @@ namespace YoutubeApi.Service
         {
             Dictionary<string, string> urlParam = new Dictionary<string, string>
             {
-                { "commentId", commentId },
+                { "id", commentId },
             };
 
             return HttpRequest.DeleteAsync(URL, urlParam);

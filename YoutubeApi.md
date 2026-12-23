@@ -17,6 +17,11 @@
 - **API**: `POST` `https://www.googleapis.com/youtube/v3/videos/rate`
 - **Docs**: [Videos: rate](https://developers.google.com/youtube/v3/docs/videos/rate)
 
+### 25. 取得影片按讚倒讚
+
+- **API**: `GET` `https://www.googleapis.com/youtube/v3/videos/getRating`
+- **Docs**: [Videos: list](https://developers.google.com/youtube/v3/docs/videos/getRating)
+
 ### 4. 將影片加入指定撥放清單
 
 - **API**: `POST` `https://www.googleapis.com/youtube/v3/playlistItems`
@@ -85,6 +90,12 @@
 - **API**: `DELETE ` `https://www.googleapis.com/youtube/v3/subscriptions`
 
 - **Docs**: [Subscriptions Delete](https://developers.google.com/youtube/v3/docs/subscriptions/delete)
+
+### 26. 取得訂閱頻道資訊(是否訂閱, 有 return 及代表有)
+
+- **API**: `GET` `https://www.googleapis.com/youtube/v3/subscriptions`
+
+- **Docs**: [Subscriptions List](https://developers.google.com/youtube/v3/docs/subscriptions)
 
 ## 撥放清單
 

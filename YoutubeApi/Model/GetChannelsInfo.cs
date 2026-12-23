@@ -25,6 +25,7 @@ namespace YoutubeApi.Model
             public string etag { get; set; }
             public string id { get; set; }
             public Snippet snippet { get; set; }
+            public Statistics statistics { get; set; }
         }
 
         public class Snippet
@@ -70,5 +71,14 @@ namespace YoutubeApi.Model
             public string title { get; set; }
             public string description { get; set; }
         }
+
+        public class Statistics
+        {
+            public string viewCount { get; set; }
+            public string subscriberCount { get; set; }
+            public bool hiddenSubscriberCount { get; set; }
+            public string videoCount { get; set; }
+        }
+
     }
 }

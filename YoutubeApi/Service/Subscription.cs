@@ -31,10 +31,13 @@ namespace YoutubeApi.Service
 
             var input = new
             {
-                resourceId = new
+                snippet = new
                 {
-                    kind = "youtube#subscription",
-                    channelId
+                    resourceId = new
+                    {
+                        kind = "youtube#subscription",
+                        channelId
+                    }
                 }
             };
 
@@ -49,6 +52,18 @@ namespace YoutubeApi.Service
             };
 
             return HttpRequest.DeleteAsync(URL, urlParam);
+        }
+
+        public Task<ResponseResult<GetSubScriptionChannel>> GetSubscriptionByChannelIdAsync(string channlId)
+        {
+            Dictionary<string, string> urlParam = new Dictionary<string, string>
+            {
+                { "part", "snippet" },
+                { "forChannelId", channlId},
+                { "mine", "true" }
+            };
+
+            return HttpRequest.GetAsync<GetSubScriptionChannel>(URL, urlParam);
         }
     }
 }

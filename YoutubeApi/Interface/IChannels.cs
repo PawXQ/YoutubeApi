@@ -10,6 +10,6 @@ namespace YoutubeApi.Interface
 {
     public interface IChannels : IBaseApi
     {
-        Task<ResponseResult<GetChannelsInfo>> GetChannelsInfoAsync(string channelsId);
+        Task<ResponseResult<GetChannelsInfo>> GetChannelsInfoAsync(string channelsId = null, string mine = "true");
     }
 }

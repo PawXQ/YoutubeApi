@@ -196,5 +196,15 @@ namespace YoutubeApi.Service
 
             return responseResult;
         }
+
+        public Task<ResponseResult<VideoRatingInfo>> GetVideoRatingInfoAsync(string id)
+        {
+            Dictionary<string, string> urlParam = new Dictionary<string, string>
+            {
+                { "id", id },
+            };
+
+            return HttpRequest.GetAsync<VideoRatingInfo>($"{URL}/getRating", urlParam: urlParam);
+        }
     }
 }

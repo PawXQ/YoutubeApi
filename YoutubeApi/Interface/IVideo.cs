@@ -19,6 +19,9 @@ namespace YoutubeApi.Interface
         //3. VideoRating
         Task<ResponseResult> VideoRatingAsync(string id, VideoRating videoRating);
 
+        //25. GetVideoRatingInfo
+        Task<ResponseResult<VideoRatingInfo>> GetVideoRatingInfoAsync(string id);
+
         //5.1.1 GetVideoResumableUploadURLAsync
         Task<ResponseResult> GetVideoResumableUploadURLAsync(string title, string categoryId = "22", string privacyStatus = "private");
 

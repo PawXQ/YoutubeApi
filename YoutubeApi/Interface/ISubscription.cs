@@ -15,5 +15,8 @@ namespace YoutubeApi.Interface
 
         //12. UnSubscriptionChannel
         Task<ResponseResult> UnScriptionChannelAsync(string id);
+
+        //25. GetSubscriptionByChannelId
+        Task<ResponseResult<GetSubScriptionChannel>> GetSubscriptionByChannelIdAsync(string channlId);
     }
 }

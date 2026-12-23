@@ -33,14 +33,14 @@ namespace YoutubeApi.Service
                 snippet = new
                 {
                     channelId,
-                    videoId
-                },
-                topLevelComment = new
-                {
-                    snippet = new
+                    topLevelComment = new
                     {
-                        textOriginal = comment,
-                    }
+                        snippet = new
+                        {
+                            textOriginal = comment,
+                        }
+                    },
+                    videoId
                 }
             };
 
@@ -52,7 +52,7 @@ namespace YoutubeApi.Service
             Dictionary<string, string> urlParam = new Dictionary<string, string>
             {
                 { "part", "snippet" },
-                { "videoId", "videoId" },
+                { "videoId", videoId },
             };
 
             return HttpRequest.GetAsync<GetVideoCommentThread>(URL, urlParam);

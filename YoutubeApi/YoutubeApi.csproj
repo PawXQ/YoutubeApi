@@ -78,6 +78,7 @@
     <Compile Include="Model\GetPlayList.cs" />
     <Compile Include="Model\GetPlayListVideoItemsInfo.cs" />
     <Compile Include="Model\GetPublishVideo.cs" />
+    <Compile Include="Model\GetSubScriptionChannel.cs" />
     <Compile Include="Model\GetUnLikeVideo.cs" />
     <Compile Include="Model\GetVideoCommentThread.cs" />
     <Compile Include="Model\GetVideoInfo.cs" />
@@ -88,6 +89,7 @@
     <Compile Include="Model\ModifyVideoInfo.cs" />
     <Compile Include="Model\SearchVideo.cs" />
     <Compile Include="Model\SubscriptionChannel.cs" />
+    <Compile Include="Model\VideoRatingInfo.cs" />
     <Compile Include="Model\VideoResumableUpload.cs" />
     <Compile Include="Model\VideoSingleUpload.cs" />
     <Compile Include="Program.cs" />
